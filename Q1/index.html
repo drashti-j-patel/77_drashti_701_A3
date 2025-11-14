@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React CDN Example</title>
+    <!-- React CDN -->
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- React Code will go here -->
+    <script type="text/babel">
+      // Step 2: Create first component
+      function Greeting() {
+        return (
+          <div>
+            <h2>Hello, welcome to React CDN!</h2>
+          </div>
+        );
+      }
+
+      // Step 3: Create second component
+      function CurrentTime() {
+        const now = new Date().toLocaleTimeString();
+        return (
+          <div>
+            <h3>Current Time: {now}</h3>
+          </div>
+        );
+      }
+
+      // Step 4: Create main App component
+      function App() {
+        return (
+          <div>
+            <Greeting />
+            <CurrentTime />
+          </div>
+        );
+      }
+
+      // Step 5: Render the App component
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
